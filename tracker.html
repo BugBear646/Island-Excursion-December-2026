@@ -47,7 +47,7 @@ body[data-edit] .it .st{cursor:pointer;padding:3px 11px;border:1px dashed var(--
  body[data-view=one] #sum,body[data-view=one] .sec,body[data-view=one] .pagehead{display:none}body[data-view=one] .card.p:not(.sel){display:none}
  .sum{grid-template-columns:repeat(2,1fr)}.sum b{font-size:26px}}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}.sum .card{padding:14px 18px}.sum b{display:block;font:600 28px/1.1 Georgia,serif;margin-bottom:4px}.sum small{color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
 .p h3{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.p h3 span{font:700 15px ui-monospace,Menlo,monospace}
 .bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--aq);border-radius:99px;transition:width .5s}
 .meta{font-size:12px;color:var(--mut);margin-bottom:10px}
@@ -65,7 +65,7 @@ body[data-edit] .it .st{cursor:pointer;padding:3px 11px;border:1px dashed var(--
 .tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 18px}.tabs button{font:600 14px inherit;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 18px;cursor:pointer}.tabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}.tabs a{margin-left:auto;font-size:13px;color:var(--mut)}
 body[data-tab=fx] .pagehead,body[data-tab=fx] .edbar,body[data-tab=fx] #app>.sec,body[data-tab=fx] #sum,body[data-tab=fx] #dash,body[data-tab=fx] #grid{display:none!important}
 body:not([data-tab=fx]) #fxv{display:none!important}
-.fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.fxc h3{margin:0 0 2px;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}.fxc h3{margin:0 0 2px;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .fxr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.fxr div{background:var(--chip);border-radius:14px;padding:10px 12px}.fxr small{display:block;color:var(--mut);font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}.fxr b{font:600 22px Georgia,serif;font-variant-numeric:tabular-nums}
 .fxt{width:100%;border-collapse:collapse;font-size:13px}.fxt td{padding:5px 0;border-top:1px solid var(--line)}.fxt td:last-child{text-align:right;font-weight:700}
 .fxf{display:flex;gap:8px;align-items:center;margin-top:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px}.fxf b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -73,6 +73,18 @@ dialog#iw{width:min(920px,94vw);max-height:92vh;padding:14px;border:1px solid va
 .ic{position:relative;display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;text-decoration:none}.ic:hover,.ic:focus-visible{color:var(--ink);border-color:var(--mut);outline:0}.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;background:var(--ink);color:var(--bg);font:600 12px/1 'DM Sans',system-ui,sans-serif;padding:6px 9px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:60}.ic[data-tip]:hover::after,.ic[data-tip]:focus-visible::after{opacity:1}
 .iwh span{display:flex;gap:8px;align-items:center}
+.bk{display:none;margin:0 0 14px;font:600 14px inherit;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer}
+#fxd{display:none}a.dr{text-decoration:none}.fl{width:20px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;box-shadow:0 0 0 1px #10343c33}
+.fxrow{display:flex!important;align-items:center;justify-content:space-between;gap:10px}.fxrow .fxm{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:700 14px ui-monospace,Menlo,monospace;white-space:nowrap}
+@media(max-width:760px){
+ .acts .home,.acts .imm,.acts .fxl{display:none}
+ body[data-view=one]:not([data-tab=fx]) #bk{display:inline-block}
+ body[data-tab=fx] #fxd{display:block}
+ body[data-tab=fx][data-fxv=one] #fxd,body[data-tab=fx][data-fxv=one] #fxs{display:none}
+ body[data-tab=fx][data-fxv=all] #fxg{display:none}
+ body[data-tab=fx][data-fxv=one] #fbk{display:inline-block}
+ .fxc:not(.sel){display:none}
+}
 </style></head><body>
 <header class="hd"><div class="hdi">
 <button type="button" id="mb" class="ib mbtn" hidden data-tip="Menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -84,10 +96,11 @@ dialog#iw{width:min(920px,94vw);max-height:92vh;padding:14px;border:1px solid va
 <section id="gate" class="card"><p style="font-size:44px;margin:0" aria-hidden="true">🔒</p><h2 style="margin:6px 0 0">Tracker</h2><p class="sub" style="margin:6px 0 0">Private. Enter your password.</p>
 <form id="f"><div class="pwb"><input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Password" autofocus><button type="button" id="eye" class="eye" aria-label="Show password" title="Show / hide password"></button></div><p class="err" id="e"></p><button class="btn p" id="go" type="submit">Unlock</button></form></section>
 <div id="app" hidden>
-<div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-tab="ck" class="on">Checklist</button><button type="button" role="tab" data-tab="fx">Forex</button><a href="forex.html">Open forex page ↗</a></div>
+<div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-tab="ck" class="on">Checklist</button><button type="button" role="tab" data-tab="fx">Forex</button></div>
+<button type="button" class="bk" id="bk">← All travellers</button>
 <div class="pagehead"><h1>Checklist Tracker</h1><p class="sub" id="upd">Loading…</p></div>
 <p class="edbar">Edit mode is on. Tap any status to cycle To Do, In Progress, Done. Changes save straight away.</p><p class="sec">Overview</p><div class="sum" id="sum"></div><p class="sec">Travellers</p><div id="dash"></div><div class="grid" id="grid"></div>
-<section id="fxv"><h1>Forex Tracker</h1><p class="sub" id="fxu">Loading…</p><div class="sum" id="fxs"></div><div class="fxg" id="fxg"></div></section></div>
+<section id="fxv"><h1>Forex Tracker</h1><p class="sub" id="fxu">Loading…</p><div class="sum" id="fxs"></div><button type="button" class="bk" id="fbk">← All travellers</button><div id="fxd"></div><div class="fxg" id="fxg"></div></section></div>
 </main><div class="toast" id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),EYE_C='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c5.5 0 9.3 4.5 10 7-.3 1.1-1.2 2.7-2.7 4.1M6.6 6.7C4.5 8.1 3.2 10.3 2 12c.8 2.5 4.5 7 10 7 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',EYE_O='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c.9-2.7 4.6-7 10-7s9.1 4.3 10 7c-.9 2.7-4.6 7-10 7S2.9 14.7 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',L={"s":"MBVPnnRHT2pjglmlmfJQSw==","it":600000,"iv":"AqPIXdYzxX/L+31Z","c":"ENWZx9vAJ7uAxfzVZqqdzw1I9h3/wZ58eDdT2GnqSgLVhoz92HIAIli9IgYYlOAAZBVCLXlEDOUj0bOKYTkIRCweSo6DmMBxvIk05tUAZuh0ajFu6yKLH59AoxO79YBZ4CR2ik1C8/bI/oquU6bAJtwumCNUeV4qFD3DeBIGVC6zxnzvG6h1r1rVMdqyw+5yXIFuaHOcbNmvv5pr/JSbrZA2jdF3OAjewkwkseLr/Ls6sWUmGBtlSgP3OKBHxx8aUz6xiCeUV/yCQyDYCgDIs0gY/tWbDelGig/Aty36ZBPVcFkSCQ94auDsVspx/3Jx7+ytLmaVyX9aOh7ok49FckYMOXrN4PoX4aMpStlBq8ZV1bzzguiELuEU4+zjf8okp+3Irz1g6LxWWL01QfVgFGtC7omQy0UncRB6ScSqe2ooFSjlnd+FV9u3SrCJYT+0b77aUPcy/8zlVMIqpym4TdDFe25rM+Nf+EsRvdq5nUNw8RN+zeN2nEO4dIDE0J3a+cX55+DGerpXAxsflF/RkeP8Bk3bF2mjjWqlWwWXju3VKfSzpyaaXbtCvTejNEPZdfJsK+QWtOdCnqGiHYWO5XMNFWHzi0fTXqenclcpS7SbpqiPLp7CNW7XhQHF69lpuE8TMV73J8TDJosJO+zzNYQq5BBECi61MdTrVfJE/ZJq5+nJR9gbcI+rF1piaayjsb9beMClv+bMVCSWfP40/wQLH5q5dxPJ7C2s3FWK7Sg4vBGpXsGu4gw/y4eMSAeGwC0nBwB56K6m6hqKSdbED7hnwyGanLSC2Hzhp6gWhyJeqUJ+yDpHA3w5qnSTGu3fEx9Kx4rMGCINA9kc0L2USQPK9ezoiFMiu3nh2T3xQKLVvpe6ew9wdDLflkdZnmY+pmDtOp+gJDuFPPTGc23sWrivxU7rn0zpLCtaISSlM3POWL3JBXkkvwQfCeKOA5ekCVGsAyPoE1FJVNS/TPahUKp/304FQDgf8y53iOeaGlSdtenKNtf34sBrBj2Lj2IXuzl3sMiNSRubNXPgTto9PwTVdaBJFB7LPKW1EVG3ZS1ySBCgocC7bZpzh7Jyvt+eedQdibhqWOR+7Y5TqFBWJ+a8X0aC5n8YvHyNRe4a3P1tQfhFJANjpQXKa18To2RbLyE28CWY6vVkx6LANC/MzDwT0RtqSty+12JKZo8+RleF1gi2X/Y/XPCutzuX6TKcxRllhR94RY9yt+Qsc/Vw9xGUYfGNFr/Bw8p+rkNfCpGdMGK2vazWjDsC8P57uB2M/+MCDplreu2HhLDV0viKT2tXxjF+6diUeHlKcLHggmhZwCsenAuTxI+x6txgK1K0eaKqBD9OilnhZMc7dRGXDgxGWxHZCJiPlJt8mwkg44jF1rh+QfTbP5Xdctm4FtgBNnYMaI9RbDhi8ZlqBg+DXJDNF1NP1T0fLHnT42kQrXZ7exgk4UXfwnEc4gSwWMp/zdy3UHnMPJ6d4DEastcdb3CvluT/IUP4HYJftCI7"},FB='https://trip-2m5l-2026-default-rtdb.firebaseio.com';
@@ -134,7 +147,7 @@ ${tag?'<div>'+tag+'</div>':''}</div>${mailBtn(t,done==per)}</div>${its.map(x=>`<
 rows+=`<button type="button" class="card row" data-v="${i}"><h3 style="margin:0;font-size:18px;display:flex;justify-content:space-between;gap:8px"><div class="nm">${esc(t.n)}</div><span style="font:700 15px ui-monospace,Menlo,monospace">${done}/${per}</span></h3><div class="seg"><i class="a" style="width:${pd}%"></i><i class="b" style="width:${pw}%"></i></div>${tag?'<div>'+tag+'</div>':''}</button>`;
 dr+=`<button type="button" class="dr" data-v="${i}">${esc(t.n)}<small>${done}/${per}</small></button>`});
 $('#grid').innerHTML=cards;$('#dash').innerHTML=rows;
-$('#drawer').innerHTML=`<button type="button" class="dr" data-tab="ck">Checklist<small>All</small></button><button type="button" class="dr" data-tab="fx">Forex<small>₹</small></button><button type="button" class="dr" data-v="-1">Dashboard<small>All</small></button><h4>Travellers</h4>${dr}`;
+$('#drawer').innerHTML=`<button type="button" class="dr" data-tab="ck">Checklist<small>All</small></button><button type="button" class="dr" data-tab="fx">Forex<small>₹</small></button><button type="button" class="dr" data-v="-1">Dashboard<small>All</small></button><h4>Travellers</h4>${dr}<h4>Pages</h4><a class="dr" href="index.html">Home</a><a class="dr" href="immigration.html">Immigration</a><a class="dr" href="forex.html">Forex Calculator</a>`;
 const tot=n*per,[sD,sW,sN]=split(aD,aW,tot);
 $('#sum').innerHTML=`<div class="card"><b class="g">${sD}%</b><small>Done</small></div><div class="card"><b class="o">${sW}%</b><small>In Progress</small></div><div class="card"><b class="r">${sN}%</b><small>Not Started</small></div><div class="card"><b>${full}/${n}</b><small>Fully Complete</small></div><div class="card"><b>${n-full}</b><small>Travellers Incomplete</small></div>`;
 setView(VIEW>=n?-1:VIEW);
@@ -171,28 +184,33 @@ const fxEff=n=>{const lu=n.u.a*n.u.r,lt=n.t.a*n.t.r,V=lu+lt,pay=V+n.sc+n.gs,net=
 const fxBills=n=>n?(Array.isArray(n.x)?n.x:(n.u&&n.t?[n]:[])):[];
 const fxAgg=bs=>{let cu=0,au=0,ct=0,at=0,net=0;bs.forEach(b=>{const e=fxEff(b);cu+=e.eu*b.u.a;au+=b.u.a;ct+=e.et*b.t.a;at+=b.t.a;net+=e.net});return{eu:au?cu/au:0,et:at?ct/at:0,au,at,net}};
 const fi=(n,d=2)=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
-let FXN=[];
+let FXN=[],FXV=-1;
+const FU='<svg class="fl" viewBox="0 0 19 13" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><g fill="#b22234"><rect width="19" height="1"/><rect y="2" width="19" height="1"/><rect y="4" width="19" height="1"/><rect y="6" width="19" height="1"/><rect y="8" width="19" height="1"/><rect y="10" width="19" height="1"/><rect y="12" width="19" height="1"/></g><rect width="8" height="7" fill="#3c3b6e"/></svg>',FT='<svg class="fl" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#a51931"/><rect y="2" width="18" height="8" fill="#f4f5f8"/><rect y="4" width="18" height="4" fill="#2d2a4a"/></svg>';
+function setFx(v){FXV=v;document.body.dataset.fxv=v<0?'all':'one';document.querySelectorAll('.fxc').forEach(c=>c.classList.toggle('sel',+c.dataset.f===v));scrollTo(0,0)}
 function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));drawer(false);scrollTo(0,0);if(t==='fx')loadFx()}
 async function loadFx(){if(!D)return;$('#fxu').textContent='Loading…';
  const rs=await Promise.all(D.t.map(async t=>{try{return await fetch(FB+'/imm/'+(await shaFx(t.h))+'.json',{cache:'no-store'}).then(r=>r.json())}catch(e){return null}}));
- if(!D)return;FXN=rs;let sub=0,cards='';
+ if(!D)return;FXN=rs;let sub=0,cards='',rows='';
  D.t.forEach((t,i)=>{const n=rs[i];
   const bs=fxBills(n);
-  if(!bs.length){cards+=`<article class="card fxc"><h3><div class="nm">${esc(t.n)}</div></h3><span class="tag no">Not Submitted</span></article>`;return}
+  if(!bs.length){cards+=`<article class="card fxc" data-f="${i}"><h3><div class="nm">${esc(t.n)}</div></h3><span class="tag no">Not Submitted</span></article>`;rows+=`<button type="button" class="card row fxrow" data-f="${i}"><div class="nm"><b>${esc(t.n)}</b></div><span class="tag no">Not Submitted</span></button>`;return}
   sub++;const A=fxAgg(bs),many=bs.length>1,row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
-  cards+=`<article class="card fxc"><h3><div class="nm">${esc(t.n)}</div></h3><span class="tag done">Submitted</span>${many?` <span class="tag wip">${bs.length} bills</span>`:''}${n.ed?` <span class="tag wip">Edited ${n.ed}×</span>`:''}
+  rows+=`<button type="button" class="card row fxrow" data-f="${i}"><div class="nm"><b>${esc(t.n)}</b></div><div class="fxm"><span><svg class="fl" viewBox="0 0 19 13" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><g fill="#b22234"><rect width="19" height="1"/><rect y="2" width="19" height="1"/><rect y="4" width="19" height="1"/><rect y="6" width="19" height="1"/><rect y="8" width="19" height="1"/><rect y="10" width="19" height="1"/><rect y="12" width="19" height="1"/></g><rect width="8" height="7" fill="#3c3b6e"/></svg>${A.au?fi(A.eu,3):'–'}</span><span><svg class="fl" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#a51931"/><rect y="2" width="18" height="8" fill="#f4f5f8"/><rect y="4" width="18" height="4" fill="#2d2a4a"/></svg>${A.at?fi(A.et,3):'–'}</span></div></button>`;
+  cards+=`<article class="card fxc" data-f="${i}"><h3><div class="nm">${esc(t.n)}</div></h3><span class="tag done">Submitted</span>${many?` <span class="tag wip">${bs.length} bills</span>`:''}${n.ed?` <span class="tag wip">Edited ${n.ed}×</span>`:''}
   <div class="fxr"><div><small>1 USD</small><b>${A.au?fi(A.eu,3):'–'}</b></div><div><small>1 THB</small><b>${A.at?fi(A.et,3):'–'}</b></div></div>
   ${bs.map((b,j)=>{const e=fxEff(b);return (many?`<div class="meta" style="margin:10px 0 2px"><b>Bill ${j+1}</b></div>`:'')+`<table class="fxt">${b.u.a?row('USD '+b.u.a.toLocaleString('en-IN')+' @ '+fi(b.u.r,3),fi(e.lu)):''}${b.t.a?row('THB '+b.t.a.toLocaleString('en-IN')+' @ '+fi(b.t.r,3),fi(e.lt)):''}${row('Service charge',fi(b.sc))}${row('GST',fi(b.gs))}${row('Cashback / discount',fi(b.cb))}${row('Total payable',fi(e.net))}</table>
   <div class="fxf"><span>📄</span><b>${b.inv?esc(b.inv.n):'No invoice'}</b>${b.inv?`<button type="button" class="ic" data-inv="${i}:${j}" data-tip="View" aria-label="View invoice"><svg viewBox="0 0 24 24"><path d="M2 12c.9-2.7 4.6-7 10-7s9.1 4.3 10 7c-.9 2.7-4.6 7-10 7S2.9 14.7 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`:''}</div>`}).join('')}
   ${many?`<table class="fxt" style="margin-top:10px">${row('All bills together',fi(A.net))}</table>`:''}
   <div class="meta" style="margin:8px 0 0">Saved ${new Date(n.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div></article>`});
- $('#fxg').innerHTML=cards;
+ $('#fxg').innerHTML=cards;$('#fxd').innerHTML=rows;setFx(FXV>=D.t.length?-1:FXV);
  $('#fxs').innerHTML=`<div class="card"><b class="g">${sub}/${D.t.length}</b><small>Submitted</small></div><div class="card"><b class="r">${D.t.length-sub}</b><small>Not Submitted</small></div>`;
  $('#fxu').textContent='Each traveller\'s effective rates, entry and uploaded invoice. Updated '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+'.'}
 document.addEventListener('click',async e=>{
- const tb=e.target.closest('[data-tab]');if(tb&&D){setTab(tb.dataset.tab);return}
- if(e.target.closest('.dr[data-v],.row[data-v]')&&D&&document.body.dataset.tab==='fx')setTab('ck');
+ const tb=e.target.closest('#tabs [data-tab],#drawer [data-tab]');if(tb&&D){setTab(tb.dataset.tab);return}
+ const dv=e.target.closest('.dr[data-v]');if(dv&&D&&document.body.dataset.tab==='fx'){setFx(+dv.dataset.v)}
+ const fr=e.target.closest('.fxrow[data-f]');if(fr)setFx(+fr.dataset.f);
  const iv=e.target.closest('[data-inv]');if(iv){const[p,j]=iv.dataset.inv.split(':'),v=(fxBills(FXN[+p])[+j]||{}).inv;if(!v)return;viewInv(v)}});
+$('#bk').onclick=()=>setView(-1);$('#fbk').onclick=()=>setFx(-1);
 $('#rf').addEventListener('click',()=>{if(document.body.dataset.tab==='fx')loadFx()});
 
 function viewInv(v){let d=document.getElementById('iw');if(!d){d=document.createElement('dialog');d.id='iw';d.innerHTML='<div class="iwh"><b id="iwn"></b><span><a id="iwd" class="ic" download data-tip="Download" aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a><button type="button" id="iwx" class="ic" data-tip="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div><div id="iwb"></div>';document.body.appendChild(d);
